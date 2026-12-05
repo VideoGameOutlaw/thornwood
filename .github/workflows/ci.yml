@@ -1,0 +1,53 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, cxx: g++ }
+          - { os: ubuntu-latest, cxx: clang++ }
+          - { os: macos-15, cxx: clang++ }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build/cmake -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} && cmake --build build/cmake -j 4
+      - name: unit tests, planted bugs, command line
+        run: ctest --test-dir build/cmake --output-on-failure
+      - name: every file compiles on its own
+        run: sh tools/compile_each.sh ${{ matrix.cxx }}
+      - name: build.sh from another directory, with and without arguments
+        run: |
+          cd /tmp && sh "$GITHUB_WORKSPACE/build.sh" release ${{ matrix.cxx }}
+          CXX=${{ matrix.cxx }} sh "$GITHUB_WORKSPACE/build.sh"
+      - name: quick benchmark
+        run: build/release/thornwood-bench 0.1 4
+  sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh asan clang++
+      - run: build/asan/thornwood-tests
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sh build.sh release g++
+      - name: recordings regenerate and the JavaScript port still matches them
+        run: sh web/build.sh build/release/thornwood-record
+      - working-directory: web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test

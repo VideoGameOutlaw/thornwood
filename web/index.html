@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornwood: gradient boosting, step by step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Thornwood</h1>
+  <p>Gradient-boosted trees on a 2D dataset. Paint points of two classes, add boosting rounds one at a time, and click a point to see its SHAP values.</p>
+</header>
+<main>
+  <div class="col">
+  <section class="panel" aria-label="Dataset and decision surface">
+    <div class="row">
+      <label>Dataset
+        <select id="preset" aria-label="Dataset">
+          <option value="moons">Moons</option>
+          <option value="circles">Circles</option>
+          <option value="xor">XOR</option>
+          <option value="blank">Blank</option>
+        </select>
+      </label>
+      <fieldset class="seg" aria-label="Pointer mode">
+        <label><input type="radio" name="mode" value="paint-0"> Paint blue</label>
+        <label><input type="radio" name="mode" value="paint-1"> Paint orange</label>
+        <label><input type="radio" name="mode" value="explain" checked> Explain</label>
+      </fieldset>
+    </div>
+    <canvas id="surface" width="480" height="480" role="img" aria-label="Decision surface"></canvas>
+    <div class="row">
+      <button id="step" type="button">Add 1 round</button>
+      <button id="step10" type="button">Add 10</button>
+      <button id="reset" type="button">Reset model</button>
+      <button id="clear" type="button">Clear points</button>
+    </div>
+    <p id="status" class="status" role="status" aria-label="Training status"></p>
+  </section>
+  <section class="panel" aria-label="Tree diagram">
+    <h2>Tree <output id="treeOut">0</output></h2>
+    <label class="slider">Show tree
+      <input id="treeIdx" type="range" min="1" max="1" step="1" value="1" aria-label="Tree number"></label>
+    <canvas id="tree" width="480" height="260" role="img" aria-label="Tree diagram"></canvas>
+  </section>
+  </div>
+  <div class="col">
+  <section class="panel" aria-label="Settings">
+    <h2>Settings</h2>
+    <label class="slider">Max depth <output id="depthOut">3</output>
+      <input id="depth" type="range" min="1" max="5" step="1" value="3" aria-label="Max depth"></label>
+    <label class="slider">Learning rate (eta) <output id="etaOut">0.3</output>
+      <input id="eta" type="range" min="0.05" max="1" step="0.05" value="0.3" aria-label="Learning rate"></label>
+    <label class="slider">L2 penalty (lambda) <output id="lambdaOut">1</output>
+      <input id="lambda" type="range" min="0" max="10" step="0.5" value="1" aria-label="L2 penalty"></label>
+    <p class="note" id="source"></p>
+  </section>
+  <section class="panel" aria-label="SHAP waterfall">
+    <h2>SHAP waterfall</h2>
+    <canvas id="shap" width="480" height="190" role="img" aria-label="SHAP waterfall"></canvas>
+    <p class="note">Bars move the margin (log-odds of orange) from the model's expected value to this point's prediction. Values are exact Shapley values over the two features, computed here by TreeSHAP.</p>
+  </section>
+  </div>
+</main>
+<footer><p>Models for the three preset datasets were recorded from the native C++ library; painting retrains in the browser with a JavaScript port that reproduces those recordings bit for bit.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

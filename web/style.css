@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; background: #f6f4ef; color: #23261f; line-height: 1.45; overflow-x: hidden; }
+header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 14px; }
+header h1 { margin: 18px 0 4px; font-size: 1.7rem; letter-spacing: 0.02em; color: #2f4a2a; }
+header p { margin: 0 0 12px; max-width: 60ch; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel { background: #fff; border: 1px solid #ddd8cc; border-radius: 10px; padding: 12px; min-width: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #fbfaf7; touch-action: none; }
+#surface { aspect-ratio: 1 / 1; margin: 8px 0; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #b9b3a3; background: #f3f0e8; color: inherit; min-width: 0; max-width: 100%; }
+button:hover { background: #e9e4d6; }
+fieldset.seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+fieldset.seg label { white-space: nowrap; }
+.slider { display: block; margin: 8px 0; }
+.slider input { display: block; width: 100%; margin: 0; min-width: 0; }
+output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.status { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.note { font-size: 0.9rem; color: #555b4d; }
+footer { font-size: 0.85rem; color: #555b4d; padding-bottom: 24px; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
